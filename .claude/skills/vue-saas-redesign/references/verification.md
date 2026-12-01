@@ -17,6 +17,8 @@ Put a file in the app's dev-server root (for Vite, the `client/` folder next to 
   if (p.get('locale')) localStorage.setItem('app-locale', p.get('locale'))   // use the app's real key
   if (p.get('collapsed')) localStorage.setItem('sidebar-collapsed', p.get('collapsed'))
   const f = document.getElementById('f')
+  // Phone widths: screenshot.sh adds ?w=390; centre an iframe of exactly that width
+  if (p.get('w')) Object.assign(f.style, { width: p.get('w') + 'px', display: 'block', margin: '0 auto' })
   f.src = p.get('path') || '/'
   f.onload = () => setTimeout(() => {
     const doc = f.contentDocument
@@ -26,12 +28,12 @@ Put a file in the app's dev-server root (for Vite, the `client/` folder next to 
     doc.head.appendChild(s)
     // 3. Optional click, e.g. ?click=.menu-button  or  ?click=.profile-trigger
     if (p.get('click')) doc.querySelector(p.get('click'))?.click()
-  }, 1500)
+  }, 3000)
 </script>
 </body></html>
 ```
 
-Then capture it with the normal script, which also handles phone widths:
+Then capture it with the normal script, which also handles phone widths (for `__shot.html` URLs below 500px it passes `w=` to the helper rather than nesting it in a second iframe, which would stop the click from working):
 
 ```bash
 bash scripts/screenshot.sh "http://localhost:3100/__shot.html?path=/inventory&locale=ja" inventory-ja.png 1440 900 6000

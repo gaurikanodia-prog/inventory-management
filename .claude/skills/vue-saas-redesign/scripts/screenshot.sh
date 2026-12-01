@@ -51,13 +51,21 @@ if [ "$WIDTH" -ge "$MIN_WIDTH" ]; then
 else
   # Centre the iframe: cropping tools reliably crop around the centre, while
   # offset-based cropping (e.g. sips --cropOffset) is ignored on some macOS versions.
-  PAD=$(( (MIN_WIDTH - WIDTH) / 2 ))
-  cat > "$WORK_DIR/frame.html" <<EOF
+  if [[ "$URL" == *"__shot.html"* ]]; then
+    # The verification helper (references/verification.md) already wraps the app
+    # in an iframe; it sizes and centres that iframe itself from ?w=. Nesting it in
+    # a second file:// wrapper breaks its clicks, so pass the width through instead.
+    case "$URL" in *\?*) SEP='&' ;; *) SEP='?' ;; esac
+    shoot "${URL}${SEP}w=${WIDTH}" "$MIN_WIDTH" "$HEIGHT" "$WORK_DIR/full.png"
+  else
+    PAD=$(( (MIN_WIDTH - WIDTH) / 2 ))
+    cat > "$WORK_DIR/frame.html" <<EOF
 <!doctype html><html><body style="margin:0;background:#fff">
 <iframe src="$URL" style="border:0;display:block;margin-left:${PAD}px;width:${WIDTH}px;height:${HEIGHT}px"></iframe>
 </body></html>
 EOF
-  shoot "file://$WORK_DIR/frame.html" "$MIN_WIDTH" "$HEIGHT" "$WORK_DIR/full.png"
+    shoot "file://$WORK_DIR/frame.html" "$MIN_WIDTH" "$HEIGHT" "$WORK_DIR/full.png"
+  fi
   if command -v sips >/dev/null 2>&1; then
     sips -c "$HEIGHT" "$WIDTH" "$WORK_DIR/full.png" --out "$OUT" >/dev/null
   elif command -v convert >/dev/null 2>&1; then

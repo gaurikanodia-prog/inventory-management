@@ -278,19 +278,19 @@ export default {
 }
 
 .submitted-card {
-  margin-bottom: 1.5rem;
+  margin-bottom: var(--space-6);
 }
 
 .card-subtitle {
-  margin-top: 0.25rem;
-  font-size: 0.85rem;
-  color: #64748b;
+  margin-top: var(--space-1);
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
 }
 
 .empty-state {
-  padding: 1.5rem;
+  padding: var(--space-6);
   text-align: center;
-  color: #64748b;
+  color: var(--color-text-muted);
 }
 
 .col-value {
@@ -304,7 +304,7 @@ export default {
 
 .items-summary {
   cursor: pointer;
-  color: #3b82f6;
+  color: var(--color-primary);
   font-weight: 500;
   list-style: none;
   user-select: none;
@@ -328,7 +328,7 @@ export default {
 }
 
 .items-summary:hover {
-  color: #2563eb;
+  color: var(--color-primary-hover);
   text-decoration: underline;
 }
 
@@ -339,10 +339,10 @@ export default {
   left: 0;
   margin-top: 0.5rem;
   background: white;
-  border: 1px solid #e2e8f0;
-  border-radius: 8px;
-  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
-  padding: 0.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  padding: var(--space-2);
   z-index: 10;
   min-width: 300px;
   max-width: 400px;

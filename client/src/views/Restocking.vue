@@ -220,7 +220,7 @@ export default {
 
 <style scoped>
 .budget-card {
-  margin-bottom: 1.5rem;
+  margin-bottom: var(--space-6);
 }
 
 .budget-row {
@@ -231,7 +231,7 @@ export default {
 }
 
 .budget-label {
-  font-size: 0.875rem;
+  font-size: var(--text-xs);
   font-weight: 600;
   color: #64748b;
   text-transform: uppercase;
@@ -247,7 +247,7 @@ export default {
 
 .budget-slider {
   width: 100%;
-  accent-color: #3b82f6;
+  accent-color: var(--color-primary);
   cursor: pointer;
 }
 
@@ -265,27 +265,28 @@ export default {
   color: #64748b;
 }
 
-.card-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 1rem;
-}
-
 .place-order-btn {
-  background: #0f172a;
-  color: #fff;
+  height: var(--control-height);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
   border: none;
-  border-radius: 8px;
-  padding: 0.6rem 1.25rem;
-  font-size: 0.875rem;
-  font-weight: 600;
+  border-radius: var(--radius-md);
+  padding: 0 var(--space-4);
+  font-size: var(--text-base);
+  font-weight: var(--weight-semibold);
+  white-space: nowrap;
   cursor: pointer;
-  transition: background-color 0.15s ease, opacity 0.15s ease;
+  box-shadow: var(--shadow-xs);
+  transition: background-color var(--duration-fast) ease, opacity var(--duration-fast) ease;
 }
 
 .place-order-btn:hover:not(:disabled) {
-  background: #1e293b;
+  background: var(--color-primary-hover);
+}
+
+.place-order-btn:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
 }
 
 .place-order-btn:disabled {
@@ -301,10 +302,10 @@ export default {
   background: #f0fdf4;
   border: 1px solid #bbf7d0;
   color: #166534;
-  border-radius: 8px;
-  padding: 0.875rem 1.25rem;
-  margin-bottom: 1.5rem;
-  font-size: 0.9rem;
+  border-radius: var(--radius-md);
+  padding: var(--space-3) var(--space-4);
+  margin-bottom: var(--space-6);
+  font-size: var(--text-base);
 }
 
 .confirmation-link {
@@ -314,13 +315,13 @@ export default {
 }
 
 .error {
-  margin-bottom: 1.5rem;
+  margin: 0 0 var(--space-6);
 }
 
 .empty {
-  padding: 2rem;
+  padding: var(--space-8);
   text-align: center;
-  color: #64748b;
+  color: var(--color-text-muted);
 }
 
 .table-container.stale {
@@ -345,6 +346,6 @@ td.num {
 }
 
 .partial-badge {
-  margin-left: 0.4rem;
+  margin-left: var(--space-1);
 }
 </style>
